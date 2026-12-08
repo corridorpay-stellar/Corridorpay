@@ -107,15 +107,29 @@ pnpm contract:test        # run Soroban unit tests
 
 ## Testnet contract deployment
 
-Install the Stellar CLI and the Rust `wasm32v1-none` target, then:
+The payout registry is deployed and initialized on Stellar Testnet for integration testing:
+
+| Item | Value |
+|---|---|
+| Contract ID | `CDMOZ3B6JJDUFJIR66RAVPOY53ZHN5EWKIZEECCNWCDJMOKTAG3YCTDO` |
+| Network | Testnet (SDF) |
+| WASM hash | `eadc77c3ca0ea79f52f0d4087973213222f1451bc04398f40990e897e15f65b7` |
+| Admin operator (Testnet) | `GAOH4PK2JXWJP3327Z6J4KJ4W34VVBMEBNQEUFUTU62HT2X3CWG6TPKF` |
+| Deploy transaction | [`fc509ad8…`](https://stellar.expert/explorer/testnet/tx/fc509ad8000e7ceb636686bc6dc4f73c319fcc4c9f604afe8ebd779bcc9d82c7) |
+| Initialize transaction | [`c848e8ad…`](https://stellar.expert/explorer/testnet/tx/c848e8ad9deaab31cb5f51c9f967caad6558e6548a7dea5e2b4493e2b1a13081) |
+
+The Testnet instance records audit state only; it does not hold or transfer customer funds and is not connected to the payout API in this starter. Store the ID in `SOROBAN_REGISTRY_CONTRACT_ID` when wiring it into an environment.
+
+To deploy and initialize a fresh instance, install the Stellar CLI and the Rust `wasm32v1-none` target, then:
 
 ```bash
 stellar keys generate corridorpay-admin --network testnet --fund
 pnpm contract:build
 ./scripts/deploy-registry-testnet.sh
+CONTRACT_ID=<printed contract ID> ./scripts/init-registry-testnet.sh
 ```
 
-The deploy script prints the contract ID. Store it in `SOROBAN_REGISTRY_CONTRACT_ID`. The contract is an audit registry: it records intent and payout state, but it does not hold or transfer customer funds. Keep the admin key in a secure signing service in production; do not place a secret key in the browser or commit it.
+The contract is an audit registry: it records intent and payout state, but it does not hold or transfer customer funds. Keep the admin key in a secure signing service in production; do not place a secret key in the browser or commit it.
 
 ## Live launch checklist
 
