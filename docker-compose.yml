@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: corridorpay
+      POSTGRES_USER: corridorpay
+      POSTGRES_PASSWORD: corridorpay
+    ports: ["5432:5432"]
+    volumes:
+      - corridorpay_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corridorpay -d corridorpay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes:
+      - corridorpay_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://corridorpay:corridorpay@postgres:5432/corridorpay
+      REDIS_URL: redis://redis:6379
+      PORT: 4000
+    ports: ["4000:4000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://corridorpay:corridorpay@postgres:5432/corridorpay
+      REDIS_URL: redis://redis:6379
+    command: ["pnpm", "--filter", "@corridorpay/api", "worker"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+        NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE: ${NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE:-Test SDF Network ; September 2015}
+        NEXT_PUBLIC_STELLAR_HORIZON_URL: ${NEXT_PUBLIC_STELLAR_HORIZON_URL:-https://horizon-testnet.stellar.org}
+        NEXT_PUBLIC_STELLAR_USDC_ISSUER: ${NEXT_PUBLIC_STELLAR_USDC_ISSUER:-}
+        NEXT_PUBLIC_STELLAR_EURC_ISSUER: ${NEXT_PUBLIC_STELLAR_EURC_ISSUER:-}
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  corridorpay_pg:
+  corridorpay_redis:

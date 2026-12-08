@@ -1,0 +1,25 @@
+{
+  "name": "corridorpay-stellar",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.5",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @corridorpay/shared build && pnpm --parallel --filter @corridorpay/api --filter @corridorpay/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm --filter @corridorpay/shared build && pnpm -r lint",
+    "test": "pnpm --filter @corridorpay/shared build && pnpm -r test",
+    "test:e2e": "pnpm --filter @corridorpay/web test:e2e",
+    "db:generate": "pnpm --filter @corridorpay/api db:generate",
+    "db:migrate": "pnpm --filter @corridorpay/api db:migrate",
+    "contract:build": "cd contracts/payout-registry && stellar contract build",
+    "contract:test": "cd contracts/payout-registry && cargo test",
+    "worker": "pnpm --filter @corridorpay/api worker"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "typescript": "^5.8.3"
+  }
+}

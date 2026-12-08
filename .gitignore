@@ -1,8 +1,36 @@
-/target
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+*.tsbuildinfo
+target/
 **/target/
-*.wasm
+**/*.wasm
+
+# Soroban / Stellar local state
 .soroban/
 .stellar/
+
+# Environment and secrets
 .env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*keystore*
+
+# Logs and OS files
+*.log
 .DS_Store
-node_modules/
+
+# Test artifacts
+playwright-report/
+test-results/

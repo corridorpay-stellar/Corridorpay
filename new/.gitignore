@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+dist/
+build/
+coverage/
+.env
+.env.*.local
+!.env.example
+*.log
+.DS_Store
+**/target/
+**/*.wasm
+playwright-report/
+test-results/

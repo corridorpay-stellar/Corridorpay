@@ -1,0 +1,36 @@
+{
+  "name": "@corridorpay/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "worker": "tsx src/workers/payout-worker.ts"
+  },
+  "dependencies": {
+    "@corridorpay/shared": "workspace:*",
+    "@stellar/stellar-sdk": "^17.0.0",
+    "bullmq": "^5.41.9",
+    "drizzle-orm": "^0.39.3",
+    "hono": "^4.7.2",
+    "ioredis": "^5.4.2",
+    "pg": "^8.13.3",
+    "pino": "^9.6.0",
+    "zod": "^3.24.2",
+    "@hono/node-server": "^1.13.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.0.8",
+    "drizzle-kit": "^0.30.5"
+  }
+}
